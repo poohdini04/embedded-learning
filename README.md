@@ -8,6 +8,6 @@
 - 整理 Day 01 学习笔记，保留向量表、启动流程和内存布局等七张配图。
 
 
-- [Day 01 学习笔记](docs/day1/notes.md)
-- [Day 01 工程与实操步骤](Day01_Core_Analysis/README.md)
-- [Keil 工程文件](Day01_Core_Analysis/MDK-ARM/Day01_Core_Analysis.uvprojx)
+- [Day 01 学习笔记](Day01/docs/day1/notes.md)
+- [Day 01 工程与实操步骤](Day01/Day01_Core_Analysis/README.md)
+- [Keil 工程文件](Day01/Day01_Core_Analysis/MDK-ARM/Day01_Core_Analysis.uvprojx)
