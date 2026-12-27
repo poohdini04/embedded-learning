@@ -11,3 +11,12 @@
 - [Day 01 学习笔记](Day01/docs/day1/notes.md)
 - [Day 01 工程与实操步骤](Day01/Day01_Core_Analysis/README.md)
 - [Keil 工程文件](Day01/Day01_Core_Analysis/MDK-ARM/Day01_Core_Analysis.uvprojx)
+
+## Day 02｜CMake、静态库与主机测试
+
+- 建立 `core` 静态库和 `host_test` 主机测试，以可移植的 `clamp_i32()` 练习 CMake 目标依赖。STM32 固件继续使用 Keil。
+- 验证 Windows Qt MinGW 的 Debug、Release 以及 WSL Ubuntu 的 Debug 构建。三套配置的 CTest 均通过。
+- 整理 C 编译与链接、静态库、增量构建和 CMake 依赖范围的学习笔记，附 6 张图。
+
+- [Day 02 工程与构建步骤](Day02/README.md)
+- [Day 02 学习笔记](Day02/docs/day2/notes.md)
