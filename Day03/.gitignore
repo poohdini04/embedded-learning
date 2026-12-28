@@ -1,0 +1,5 @@
+/MDK-ARM/Build/
+/MDK-ARM/RTE/
+/MDK-ARM/EventRecorderStub.scvd
+*.uvguix.*
+*.uvgui.*
