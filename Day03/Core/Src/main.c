@@ -2,6 +2,8 @@
 #include "timers.h"
 
 volatile uint32_t lab_ready;
+volatile uint32_t tim2_phase;
+volatile uint32_t tim3_seen_phase;
 
 int main(void)
 {
@@ -19,7 +21,10 @@ int main(void)
 
     while (1)
     {
-        /* TODO Day 03: consume events, then compare the two sync variants. */
+        if(tim2_phase == 2 && tim3_seen_phase != 0)
+				{
+					__NOP();
+				}/* TODO Day 03: consume events, then compare the two sync variants. */
     }
 }
 
@@ -27,11 +32,25 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *timer)
 {
     if (timer->Instance == TIM2)
     {
-        /* TODO Day 03: publish a TIM2 event. */
+        if(tim2_phase == 0)
+				{
+					int i;
+					tim2_phase = 1;
+					for(i = 0;i<32000;++i)
+					{
+						__NOP();
+					}
+					tim2_phase = 2;
+				}
+				/* TODO Day 03: publish a TIM2 event. */
     }
     else if (timer->Instance == TIM3)
     {
-        /* TODO Day 03: publish a TIM3 event. */
+      if(tim2_phase != 0 && tim3_seen_phase == 0)
+			{
+				tim3_seen_phase = tim2_phase;
+			}				
+			/* TODO Day 03: publish a TIM3 event. */
     }
 }
 

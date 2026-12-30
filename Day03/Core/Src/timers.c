@@ -30,7 +30,7 @@ void LabTimers_Init(void)
     BaseTimerInit(&htim3, TIM3, 999U);
 
     HAL_NVIC_SetPriority(TIM2_IRQn, 5U, 0U);
-    HAL_NVIC_SetPriority(TIM3_IRQn, 2U, 0U);
+    HAL_NVIC_SetPriority(TIM3_IRQn, 5U, 0U);
     HAL_NVIC_EnableIRQ(TIM2_IRQn);
     HAL_NVIC_EnableIRQ(TIM3_IRQn);
 }

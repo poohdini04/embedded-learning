@@ -1,6 +1,17 @@
 # Day 03｜中断、临界区与软件实时性
 
-## 打开工程
+[Day 03 学习笔记](docs/day3/notes.md)
+
+## 四个实验工程
+
+1. [实验一 · 中断优先级与嵌套](Exp01_IRQ_Priority/README.md)
+2. [实验二 · 共享资源竞争与临界区](Exp02_Critical_Section/README.md)
+3. [实验三 · ISR 事件投递](Exp03_ISR_Events/README.md)
+4. [实验四 · DWT 性能测量](Exp04_DWT_Timing/README.md)
+
+每个实验的 README 都链接到对应的 Keil 工程，并列出写代码的位置和验收步骤。
+
+## 原始通用工程
 
 在 Keil 打开 [Day03_IRQ_Lab.uvprojx](MDK-ARM/Day03_IRQ_Lab.uvprojx)，选择 `Day03_IRQ_Lab`。工程使用 STM32F411RETx、Arm Compiler 5、ST-Link/SWD 和 `-O0`。启动文件、HAL/CMSIS 和系统初始化通过相对路径复用仓库里的 Day 01 工程。
 
@@ -13,7 +24,7 @@ Build 后连接原来的 F411 板，手动 Download，再进入 Debug。运行�
 | 定时器 | 更新周期 | ARR | 抢占优先级 | IRQ 入口 |
 |---|---:|---:|---:|---|
 | TIM2 | 10 ms | 9999 | 5 | `TIM2_IRQHandler` |
-| TIM3 | 1 ms | 999 | 2 | `TIM3_IRQHandler` |
+| TIM3 | 1 ms | 999 | 5 | `TIM3_IRQHandler` |
 
 可以从 [timers.c](Core/Src/timers.c) 核对配置。两路中断都经过 `HAL_TIM_IRQHandler()`，再进 `HAL_TIM_PeriodElapsedCallback()`。
 
