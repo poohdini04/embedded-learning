@@ -29,3 +29,12 @@
 
 - [Day 03 工程与实操步骤](Day03/README.md)
 - [Day 03 学习笔记](Day03/docs/day3/notes.md)
+
+## Day 04｜环形缓冲、消息池与非阻塞 UART
+
+- 实现 SPSC 字节环和固定块消息池，并保留 WSL 的 CMake 与 CTest 工程。
+- STM32F411 的 USART1 实验将中断接收接入字节环，使用中断发送做异步回显，分别记录环满丢弃和硬件错误。
+- 整理了 UART 模式、环形缓冲满空判定、消息池与 ORE 的学习笔记，附 2 张图。串口真机结果按实测补记。
+
+- [Day 04 工程与实操步骤](Day04/README.md)
+- [Day 04 学习笔记](Day04/docs/day4/notes.md)

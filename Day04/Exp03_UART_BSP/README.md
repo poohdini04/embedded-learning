@@ -6,9 +6,9 @@
 
 在 Keil 打开 [Exp03_UART_BSP.uvprojx](MDK-ARM/Exp03_UART_BSP.uvprojx)。工程使用 STM32F411RETx、Arm Compiler 5、ST-Link/SWD。USART1 沿用旧工程的配置，PA9 接 TX，PA10 接 RX，115200、8 数据位、无校验、1 停止位。使用对应板子的串口接口，或接 3.3 V USB 转 TTL，TX 和 RX 交叉并共地。
 
-[USART1 IRQ 入口](Core/Src/uart_irq.c) 已转发到 HAL。[uart_board.c](Core/Src/uart_board.c) 管时钟、引脚和 NVIC。[uart_bsp.c](Core/Src/uart_bsp.c) 留着收、发和错误处理的 TODO。上板后可先用 Watch 检查 `lab_ready`。开始收发之前先完成下面的步骤。
+[USART1 IRQ 入口](Core/Src/uart_irq.c) 已转发到 HAL。[uart_board.c](Core/Src/uart_board.c) 管时钟、引脚和 NVIC。[uart_bsp.c](Core/Src/uart_bsp.c) 实现了中断收发和接收恢复。上板后先在 Watch 检查 `lab_ready`，再用串口工具发送已知字节并检查回显。
 
-## 怎么写
+## 实现顺序
 
 1. **接收一个字节。** 在 BSP 里准备一个通过中断接收的缓冲字节，生命周期覆盖整个异步接收。让 `uart_bsp_start_rx()` 发起一次 `HAL_UART_Receive_IT()`，把返回值传给调用者。在 `main.c` 启动它。先在回调里看能否收到一个已知字节。
 2. **RX 中断入环。** 把回调收到的字节交给实验一的 `ring_buffer_push()`，环满时丢弃本次字节并记数。处理完这次回调后尽快重新发起下一字节接收。主循环通过 `uart_bsp_read()` 取走字节，在短临界区逐次取出再恢复 PRIMASK，把解析和输出留在临界区外。
@@ -16,4 +16,4 @@
 4. **区分软件溢出和 UART 错误。** 分开记录环满丢弃、HAL 错误和接收重新启动失败。在错误回调先保存 HAL 错误码，遇到 ORE 等中止接收的情况，让主循环按需重新发起接收，并检查返回值。排查时观察接收状态和环的水位。
 5. **逐步验收。** 先发一个字节，看回调和主循环都能走通。再连续发送，核对收到、入环、取走和丢弃的计数。最后背靠背提交两次发送，检查第二次是否明确返回忙，以及完成后能否继续发。
 
-实验一的字节环已经以相对路径加入这个 Keil 工程。可先在 WSL 测通算法，再上板写收发。接收重启、缓冲所有权和错误恢复是你要实现的部分。
+实验一的字节环已经以相对路径加入这个 Keil 工程。可先在 WSL 测通算法，再上板写收发。`uart_bsp_service()` 在主循环重启因错误中止的接收。发送忙期间，主循环保留已取出的字节，待当前发送完成后重试。

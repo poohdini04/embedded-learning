@@ -11,10 +11,10 @@ typedef enum
     UART_BSP_OK = 0,
     UART_BSP_BUSY,
     UART_BSP_INVALID,
-    UART_BSP_ERROR,
-    UART_BSP_TODO
+    UART_BSP_ERROR
 } uart_bsp_result_t;
 
+/* Foreground API. Initialize once before arming the first receive. */
 void uart_bsp_init(void);
 uart_bsp_result_t uart_bsp_start_rx(void);
 size_t uart_bsp_read(uint8_t *destination, size_t capacity);
